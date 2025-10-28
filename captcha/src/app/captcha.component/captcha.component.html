@@ -1,0 +1,26 @@
+<div class="captcha-container">
+
+    <h3>Verificación de Seguridad</h3>
+
+
+    @if (captchaData) {
+    <div class="captcha-image">
+        <img [src]="'data:image/png;base64,' + captchaData!.captchaImageBase64" alt="Captcha" width="200" height="60">
+    </div>
+    }
+
+    <div class="controls">
+        <input type="text" [(ngModel)]="userAnswer" placeholder="Introduce el código" [disabled]="isLoading"
+            maxlength="6">
+
+        <button (click)="submitCaptcha()" [disabled]="!userAnswer || isLoading">
+            {{ isLoading ? '...' : 'Verificar' }}
+        </button>
+
+        <button (click)="loadNewCaptcha()" [disabled]="isLoading" class="reload-btn">
+            🔄
+        </button>
+    </div>
+
+    <p>{{ validationMessage }}</p>
+</div>
